@@ -35,7 +35,7 @@ module UART_rx #(
 
     reg [2:0] state;
 
-    // Synchronizer and falling-edge history
+    // Synchronizer
     reg rx_meta;
     reg rx_sync;
     reg rx_prev;
@@ -81,10 +81,10 @@ module UART_rx #(
             parity_error    <= 1'b0;
             framing_error   <= 1'b0;
         end else begin
-            // Remember the synchronized RX value from this clock
+            // Previous RX sync value
             rx_prev <= rx_sync;
 
-            // Status outputs are pulses; cleared, unless a state asserts one
+            // Cleared, unless a state asserts one
             data_valid    <= 1'b0;
             parity_error  <= 1'b0;
             framing_error <= 1'b0;
@@ -127,7 +127,7 @@ module UART_rx #(
                                 bit_count <= 0;
                                 state     <= S_DATA;
                             end else begin
-                                // Likely a short glitch, not a real frame
+                                // If a short glitch, not a real frame
                                 state <= S_WAIT_HIGH;
                             end
                         end else begin
