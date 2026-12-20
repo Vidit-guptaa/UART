@@ -72,11 +72,11 @@ module UART_RX_FIFO_tb;
                 repeat (CLKS_PER_BIT) @(negedge clk);
             end
 
-            // Even parity, optionally inverted for an error test
+            // Even parity, inverted for an error test
             rx = (^payload) ^ corrupt_parity;
             repeat (CLKS_PER_BIT) @(negedge clk);
 
-            // Stop bit; drive low to create a framing error
+            // Stop bit; (low to create a framing error)
             rx = !corrupt_stop;
             repeat (CLKS_PER_BIT) @(negedge clk);
 
@@ -125,7 +125,7 @@ module UART_RX_FIFO_tb;
                 end
 
                 begin
-                    // Watch for the receiver's one-clock error pulse
+                    // Receiver's one-clock error pulse
                     wait (parity_error || framing_error || rx_overflow);
 
                     if ((parity_error !== 1'b1) ||
