@@ -121,7 +121,4 @@ module UART_tx #(
             endcase
         end
     end
-
-
-
 endmodule
