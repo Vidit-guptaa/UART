@@ -68,7 +68,6 @@ module UART_TX_FIFO_tb;
     task enqueue_byte;
         input [7:0] value;
         begin
-            // Drive the write request away from the sampling edge
             @(negedge clk);
 
             if (tx_fifo_full !== 1'b0) begin
@@ -90,7 +89,7 @@ module UART_TX_FIFO_tb;
         input [7:0] expected_data;
         begin
 
-            // Clear the previous one-clock status pulse before waiting again
+            // Clear the previous one-clock status
             wait ((rx_valid === 1'b0) &&
                   (parity_error === 1'b0) &&
                   (framing_error === 1'b0));
@@ -114,7 +113,7 @@ module UART_TX_FIFO_tb;
     endtask
 
     initial begin
-        // Wait for reset release and start away from a clock edge
+        // Wait for reset release and the next clock edge
         @(negedge reset);
         @(posedge clk);
         @(negedge clk);
