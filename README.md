@@ -30,9 +30,9 @@ Reset is active high and asynchronous. It clears the queues and interrupts trans
 
 ## Repository layout
 
-- `rtl/` contains synthesizable Verilog modules.
-- `tb/` contains unit, integration, mismatch and waveform testbenches.
-- `waves/` contains generated VCD traces for selected cases.
+- `RTL/` contains synthesizable Verilog modules.
+- `Testbench/` contains unit, integration, mismatch and waveform testbenches.
+- `Waveform/` contains generated VCD traces for selected cases.
 
 ## Simulate
 
