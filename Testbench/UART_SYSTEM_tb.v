@@ -75,7 +75,7 @@ module UART_SYSTEM_tb;
 task enqueue_tx_byte;
     input [7:0] data;
     begin
-        // Drive on a falling edge so inputs are stable at the next rising edge.
+        // Falling edge so inputs are stable at the next rising edge.
         @(negedge clk);
 
         if (tx_fifo_full !== 1'b0) begin
@@ -97,10 +97,10 @@ endtask
 task read_rx_byte;
     input [7:0] expected;
     begin
-        // Wait until the receiver has placed a byte in its FIFO.
+        // Wait till fifo has a byte
         wait (rx_fifo_empty === 1'b0);
 
-        // Request the FIFO read away from the active clock edge.
+        // Request the FIFO read.
         @(negedge clk);
         rx_rd_en = 1'b1;
 
@@ -186,7 +186,7 @@ initial begin
    $display("PASS: UART_SYSTEM RX FIFO overflow detected");
 
    //Transmit While Busy
-   // Start a frame so the TX controller cannot drain the FIFO yet.
+    // Start a frame before there is space in FIFO
    reset = 1'b1;
    #40;
    reset = 1'b0;
@@ -194,7 +194,7 @@ initial begin
    enqueue_tx_byte(8'hA0);
    wait (tx_busy === 1'b1);
 
-   // The current frame is transmitting; these four bytes should fill the FIFO.
+   // The current frame is transmitting; four bytes fill the FIFO.
    enqueue_tx_byte(8'h11);
    enqueue_tx_byte(8'h22);
    enqueue_tx_byte(8'h33);
@@ -256,7 +256,7 @@ initial begin
 
    $display("PASS: Reset stopped TX and cleared the system");
 
-   // Release reset and verify a fresh frame works afterward.
+   // Reset release recovery
    @(negedge clk);
    reset = 1'b0;
 
