@@ -62,7 +62,7 @@ module UART_main_tb;
     task send_and_check_byte;
         input [7:0] expected_data;
         begin
-            // Drive a one-clock start request away from the sampling edge
+            // One clock start
             @(negedge clk);
             tx_data  = expected_data;
             tx_start = 1'b1;
@@ -86,7 +86,7 @@ module UART_main_tb;
                 $display("PASS: UART loopback byte=%h", expected_data);
             end
 
-            // Wait until TX finishes its full stop bit
+            // Wait until stop bit
             wait (tx_busy == 1'b0);
             repeat (2) @(posedge clk);
         end
