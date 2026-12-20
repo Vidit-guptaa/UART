@@ -42,7 +42,7 @@ module Sync_FIFO #(
 assign do_write = wr_en && !full;
 assign do_read  = rd_en && !empty;
 
-//Advance Data and Pointers
+//Advance Data and Read-Write Pointers
     always @(posedge clk or posedge reset) begin
         if (reset) begin
             wr_ptr   <= 0;
