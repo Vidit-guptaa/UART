@@ -45,7 +45,7 @@ module UART_tx_tb;
     //Providing Stumulus
         task test_tx_sequence;
         begin
-            // Wait for reset release, then drive away from clock edges
+            // Wait for reset release
             @(negedge reset);
             @(posedge clk);
             @(negedge clk);
@@ -104,7 +104,7 @@ module UART_tx_tb;
         input [7:0] expected_data;
         integer bit_index;
         begin
-            // The falling edge of TX marks the start bit
+            // The falling edge of TX: Start bit
             @(negedge tx);
 
             // Check the start bit at its center
